@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ExpatComm MVP Page Mockups</title>
+    <style>
+      :root {
+        --ink: #1d2939;
+        --muted: #667085;
+        --line: #e4e7ec;
+        --surface: #ffffff;
+        --canvas: #f7f8fa;
+        --brand: #0f766e;
+        --brand-soft: #e6f4f1;
+        --warm: #f6c453;
+        --danger: #b42318;
+        --shadow: 0 12px 30px rgba(16, 24, 40, .08);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      button, input, textarea, select { font: inherit; }
+      button { cursor: pointer; }
+      .topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; background: var(--surface); border-bottom: 1px solid var(--line); }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+      .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: white; background: var(--brand); }
+      .locale { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+      .screen-picker { width: auto; min-width: 180px; padding: 7px 10px; font-size: 12px; }
+      .layout { display: grid; grid-template-columns: 230px minmax(0, 760px); gap: 26px; max-width: 1100px; margin: 0 auto; padding: 28px 22px 100px; }
+      .sidebar { position: sticky; top: 86px; align-self: start; }
+      .nav { display: grid; gap: 6px; }
+      .nav button { border: 0; border-radius: 10px; padding: 11px 13px; text-align: left; color: var(--muted); background: transparent; }
+      .nav button:hover, .nav button.active { color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+      .content { min-width: 0; }
+      .screen { display: none; }
+      .screen.active { display: block; }
+      .eyebrow { color: var(--brand); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      h1 { margin: 6px 0 8px; font-size: clamp(26px, 5vw, 38px); line-height: 1.1; }
+      h2 { margin: 0; font-size: 22px; }
+      h3 { margin: 0; font-size: 17px; }
+      p { margin: 7px 0; color: var(--muted); }
+      .card { margin-top: 18px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+      .location { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 12px 14px; border: 1px solid #b7e1d9; border-radius: 12px; background: var(--brand-soft); }
+      .location strong { display: block; }
+      .location span { color: var(--muted); font-size: 13px; }
+      .search { display: flex; gap: 8px; margin: 18px 0; }
+      input, textarea, select { width: 100%; border: 1px solid #d0d5dd; border-radius: 10px; padding: 11px 12px; color: var(--ink); background: white; }
+      textarea { min-height: 120px; resize: vertical; }
+      .primary, .secondary, .danger { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; }
+      .primary { color: white; background: var(--brand); }
+      .secondary { color: var(--brand); background: var(--brand-soft); }
+      .danger { color: var(--danger); background: #fef3f2; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+      .chip { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: white; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .result { display: grid; gap: 9px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .result .meta, .meta { color: var(--muted); font-size: 13px; }
+      .badge { display: inline-flex; width: fit-content; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; color: #067647; background: #ecfdf3; font-size: 12px; font-weight: 700; }
+      .badge.pending { color: #9a6700; background: #fffaeb; }
+      .rating { color: #9a6700; font-weight: 800; }
+      .detail-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .row:last-child { border-bottom: 0; }
+      .label { color: var(--muted); font-size: 13px; }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 700; }
+      .full { grid-column: 1 / -1; }
+      .review { display: grid; gap: 12px; }
+      .review + .review { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .note { padding: 12px 14px; border-left: 3px solid var(--warm); color: #7a4d00; background: #fffaeb; }
+      .home-hero { margin-top: 10px; padding: 24px; border: 1px solid #b7e1d9; border-radius: 20px; background: linear-gradient(135deg, #e6f4f1 0%, #ffffff 72%); }
+      .home-hero h1 { max-width: 560px; margin-bottom: 10px; }
+      .home-hero p { max-width: 560px; font-size: 16px; }
+      .home-search { display: flex; gap: 8px; max-width: 620px; margin: 20px 0 0; }
+      .home-search input { background: rgba(255,255,255,.9); }
+      .quick-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+      .quick-action { display: grid; gap: 4px; min-height: 82px; padding: 13px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-align: left; background: var(--surface); box-shadow: 0 4px 12px rgba(16,24,40,.04); }
+      .quick-action strong { color: var(--brand); font-size: 13px; }
+      .quick-action span { color: var(--muted); font-size: 12px; }
+      .section { margin-top: 26px; }
+      .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+      .section-head h2 { font-size: 19px; }
+      .section-head a { color: var(--brand); font-size: 13px; font-weight: 800; }
+      .category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .category { display: grid; gap: 4px; min-height: 76px; padding: 13px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-align: left; background: var(--surface); }
+      .category strong { font-size: 14px; }
+      .category span { color: var(--muted); font-size: 12px; }
+      .compact-card { padding: 15px; }
+      .compact-card h3 { font-size: 15px; }
+      .compact-card p { font-size: 13px; }
+      .bottom { display: none; }
+      @media (max-width: 760px) {
+        .topbar { padding: 12px 16px; }
+        .layout { display: block; padding: 22px 16px 92px; }
+        .sidebar { display: none; }
+        .grid, .form-grid { grid-template-columns: 1fr; }
+        .home-hero { padding: 20px 16px; }
+        .home-search { display: grid; grid-template-columns: 1fr auto; }
+        .quick-actions { grid-template-columns: 1fr; }
+        .quick-action { min-height: 60px; }
+        .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .section { margin-top: 22px; }
+        .detail-head { display: block; }
+        .bottom { position: fixed; right: 0; bottom: 0; left: 0; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px; border-top: 1px solid var(--line); background: rgba(255,255,255,.96); }
+        .bottom button { border: 0; padding: 7px 3px; color: var(--muted); background: transparent; font-size: 11px; }
+        .bottom button.active { color: var(--brand); font-weight: 800; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="mark">E</span> ExpatComm</div>
+          <div class="locale"><select class="screen-picker" id="screenPicker" aria-label="Choose mockup page"><option value="home">01 · Home V2</option><option value="welcome">02 · Welcome</option><option value="signup">03 · Sign up</option><option value="signin">04 · Sign in</option><option value="onboarding">05 · Onboarding</option><option value="location">06 · Location</option><option value="search">07 · Search</option><option value="results">08 · Search results</option><option value="business">09 · Business detail</option><option value="recommend">10 · Recommendation</option><option value="content">11 · Content detail</option><option value="profile">12 · Profile</option><option value="notifications">13 · Notifications</option><option class="moderator-only" value="moderate">14 · Moderation</option></select><select class="screen-picker" id="rolePicker" aria-label="Choose prototype role"><option value="member">Member</option><option value="moderator">Moderator</option></select><span>EN / ES · <strong>Mexico City</strong></span></div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <nav class="nav">
+          <button class="active" data-screen="home">⌂ Home</button>
+          <button data-screen="search">⌕ Search</button>
+          <button data-screen="saved">♡ Saved</button>
+          <button data-screen="recommend">＋ Recommend</button>
+          <button class="moderator-only" data-screen="moderate">✓ Moderation</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section id="home" class="screen active">
+          <div class="location"><div><strong>Browsing Mexico City</strong><span>Personalized for your current location</span></div><button class="secondary" data-screen="location">Change</button></div>
+          <div class="home-hero"><div class="eyebrow">Your local community</div><h1>Feel at home in Mexico City.</h1><p>Find trusted services, practical local knowledge, and people who understand life abroad.</p><div class="home-search"><input aria-label="Search services" placeholder="What do you need help with?" /><button class="primary" data-screen="search">Search</button></div></div>
+          <div class="quick-actions"><button class="quick-action" data-screen="search"><strong>⌕ Find a service</strong><span>Doctors, home services, food, and more</span></button><button class="quick-action" data-screen="content"><strong>▤ Read local guides</strong><span>Useful information for daily life</span></button><button class="quick-action" data-screen="recommend"><strong>＋ Ask or recommend</strong><span>Share knowledge with the community</span></button></div>
+          <div class="section"><div class="section-head"><h2>Browse by need</h2><a href="#" data-screen="search">View all</a></div><div class="category-grid"><button class="category" data-screen="search"><strong>Healthcare</strong><span>Doctors and clinics</span></button><button class="category" data-screen="search"><strong>Housing</strong><span>Renting and repairs</span></button><button class="category" data-screen="search"><strong>Home services</strong><span>Trusted local help</span></button><button class="category" data-screen="search"><strong>Food and shopping</strong><span>Find your favorites</span></button><button class="category" data-screen="search"><strong>Community</strong><span>People and groups</span></button><button class="category" data-screen="search"><strong>Daily life</strong><span>Guides and advice</span></button></div></div>
+          <div class="section"><div class="section-head"><h2>Useful nearby</h2><a href="#" data-screen="results">View all</a></div><div class="grid"><article class="result compact-card"><span class="badge">✓ Approved</span><h3>CasaFix Electricians</h3><div class="meta">Home services · Roma Norte · 2.1 km</div><div class="rating">★ 4.8 · 12 recommendations</div><button class="secondary" data-screen="business">View listing</button></article><article class="result compact-card"><span class="badge">✓ Verified</span><h3>Clínica Salud Centro</h3><div class="meta">Healthcare · Cuauhtémoc · Spanish</div><div class="rating">★ 4.6 · 8 reviews</div><button class="secondary" data-screen="business">View listing</button></article></div></div>
+          <div class="section"><div class="section-head"><h2>Start with this guide</h2><a href="#" data-screen="content">View guides</a></div><article class="result compact-card"><span class="badge">Community guide · Reviewed</span><h3>How to find a reliable home service</h3><p>Questions to ask, what to confirm, and how to compare community recommendations.</p><button class="secondary" data-screen="content">Read guide</button></article></div>
+        </section>
+
+        <section id="welcome" class="screen"><div class="eyebrow">Welcome to ExpatComm</div><h1>Feel at home, anywhere.</h1><p>A trusted community directory and local knowledge hub for life abroad.</p><div class="card"><div class="grid"><div><h2>Find what you need</h2><p>Search local services, read community reviews, and discover practical guides for Mexico City.</p></div><div><h2>Share what you know</h2><p>Recommend reliable providers and help other members settle in with confidence.</p></div></div><div class="actions"><button class="primary" data-screen="signup">Create account</button><button class="secondary" data-screen="signin">Sign in</button></div></div><div class="card"><div class="eyebrow">Built for real life abroad</div><div class="row"><strong>English and Spanish</strong><span class="meta">Original content preserved</span></div><div class="row"><strong>Mexico City first</strong><span class="meta">Location-aware discovery</span></div><div class="row"><strong>Trusted by community</strong><span class="meta">Moderated listings and reviews</span></div></div></section>
+
+        <section id="signup" class="screen"><div class="eyebrow">Join ExpatComm</div><h1>Create your account</h1><p>Registration is required to access member content and contact details.</p><div class="card"><div class="form-grid"><label>Display name<input placeholder="How should we call you?" /></label><label>Email<input type="email" placeholder="you@example.com" /></label><label>Password<input type="password" placeholder="At least 8 characters" /></label><label>Preferred language<select><option>English</option><option>Español</option></select></label><label class="full"><span><input type="checkbox" style="width:auto" /> I agree to the Terms and Privacy Policy.</span></label></div><div class="actions"><button class="primary" data-screen="onboarding">Create account</button><button class="secondary" data-screen="signin">Already have an account</button></div></div></section>
+
+        <section id="signin" class="screen"><div class="eyebrow">Welcome back</div><h1>Sign in</h1><p>Continue discovering trusted local information.</p><div class="card"><div class="form-grid"><label class="full">Email<input type="email" placeholder="you@example.com" /></label><label class="full">Password<input type="password" placeholder="Your password" /></label></div><div class="actions"><button class="primary" data-screen="home">Sign in</button><button class="secondary">Forgot password?</button></div><p class="meta">New to ExpatComm? <button class="secondary" data-screen="signup">Create an account</button></p></div></section>
+
+        <section id="onboarding" class="screen"><div class="eyebrow">Personalize your experience</div><h1>Where are you living?</h1><p>Your active location controls local results. It can be changed at any time.</p><div class="card"><div class="form-grid"><label>Home country<select><option>India</option><option>United States</option><option>France</option><option>Other</option></select></label><label>Residence country<select><option>Mexico</option><option>United States</option><option>Other</option></select></label><label class="full">Active location<input value="Mexico City, Ciudad de México" /></label><label>Interface language<select><option>English</option><option>Español</option></select></label><label>Interests<select><option>Services, food, community</option><option>Healthcare and schools</option><option>Housing and daily life</option></select></label></div><div class="note" style="margin-top:16px">Location permission is optional. You can choose your location manually.</div><div class="actions"><button class="primary" data-screen="home">Continue to ExpatComm</button><button class="secondary">Skip optional fields</button></div></div></section>
+
+        <section id="search" class="screen">
+          <div class="eyebrow">Search in Mexico City</div><h1>Find local help</h1>
+          <div class="search"><input value="electrician" aria-label="Search query" /><button class="primary">Search</button></div>
+          <div class="chips"><span class="chip">All</span><span class="chip">Businesses</span><span class="chip">Recommendations</span><span class="chip">English</span><span class="chip">Within 5 km</span></div>
+          <div class="grid">
+            <article class="result"><span class="badge">✓ Approved</span><h3>CasaFix Electricians</h3><div class="meta">Electrician · 2.1 km · Roma Norte</div><p>Residential electrical repairs and emergency visits.</p><div class="rating">★ 4.8 · 12 recommendations</div><button class="secondary" data-screen="business">View listing</button></article>
+            <article class="result"><span class="badge">✓ Verified</span><h3>Luz y Hogar</h3><div class="meta">Electrician · 4.3 km · Del Valle</div><p>English and Spanish service for home repairs.</p><div class="rating">★ 4.5 · 6 reviews</div><button class="secondary" data-screen="business">View listing</button></article>
+          </div>
+        </section>
+
+        <section id="results" class="screen"><div class="eyebrow">Results for “electrician”</div><h1>Compare local options</h1><div class="card"><div class="row"><strong>18 eligible results</strong><span class="meta">Mexico City · Within 5 km</span></div><div class="chips"><span class="chip">Approved</span><span class="chip">English</span><span class="chip">Open today</span><span class="chip">Sort: Recommended</span></div></div><div class="grid"><article class="result"><span class="badge">✓ Approved · Claimed</span><h3>CasaFix Electricians</h3><div class="meta">Electrician · 2.1 km · Roma Norte</div><p>Residential repairs and emergency visits. English and Spanish.</p><div class="rating">★ 4.8 · 12 reviews</div><button class="secondary" data-screen="business">View full details</button></article><article class="result"><span class="badge">✓ Verified</span><h3>Luz y Hogar</h3><div class="meta">Electrician · 4.3 km · Del Valle</div><p>Home repairs with service-area availability shown before contact.</p><div class="rating">★ 4.5 · 6 reviews</div><button class="secondary" data-screen="business">View full details</button></article><article class="result"><span class="badge">✓ Community recommended</span><h3>Electro Roma</h3><div class="meta">Electrician · 3.0 km · Roma Sur</div><p>Recommended by 4 members. Provider claim is pending.</p><div class="rating">★ 4.3 · 4 recommendations</div><button class="secondary" data-screen="business">View full details</button></article></div></section>
+
+        <section id="business" class="screen">
+          <button class="secondary" data-screen="search">← Back to results</button>
+          <div class="card"><div class="detail-head"><div><span class="badge">✓ Approved listing</span><h1>CasaFix Electricians</h1><p>Residential electrical repairs and emergency visits in Mexico City.</p></div><div class="rating">★ 4.8</div></div>
+            <div class="actions"><button class="primary">WhatsApp provider</button><button class="secondary">Save</button><button class="secondary">Translate: Español</button><button class="danger">Report</button></div>
+            <div class="row"><div><div class="label">Service area</div><strong>Roma Norte, Condesa, Juárez</strong></div><span>2.1 km</span></div>
+            <div class="row"><div><div class="label">Languages</div><strong>English and Spanish</strong></div><span>Open today</span></div>
+            <div class="row"><div><div class="label">Provider status</div><strong>Claimed and verified</strong></div><span>Updated May 2026</span></div>
+          </div>
+          <div class="card"><div class="detail-head"><div><h2>Community reviews</h2><p>Original member content remains available alongside translations.</p></div><button class="secondary" data-screen="recommend">Write review</button></div>
+            <div class="row"><div><strong>Reliable and arrived on time</strong><p>Helpful with an apartment repair. English communication was easy.</p><span class="meta">Maya · Roma Norte · 2 weeks ago</span></div><span class="rating">★ 5</span></div>
+            <div class="row"><div><strong>Good work, confirm availability first</strong><p>Work was completed well. Call ahead for same-day visits.</p><span class="meta">Carlos · Condesa · 1 month ago</span></div><span class="rating">★ 4</span></div>
+          </div>
+        </section>
+
+        <section id="content" class="screen"><button class="secondary" data-screen="home">← Back to home</button><div class="card"><span class="badge">Community guide · Mexico City</span><h1>How to find a reliable home service</h1><p class="meta">Published by ExpatComm community editors · Reviewed May 2026 · English</p><div class="note">This guide is general information. Check provider details and current availability before making a decision.</div><h2 style="margin-top:22px">Start with a clear request</h2><p>Describe the problem, your neighborhood, preferred visit time, and language needs. Ask whether the provider serves your area and whether the quote includes materials.</p><h2 style="margin-top:22px">Use community signals</h2><p>Look for approved listings, recent reviews, and recommendations that explain what happened. A high score without recent detail should be treated cautiously.</p><div class="actions"><button class="secondary">Translate: Español</button><button class="secondary">Save guide</button><button class="danger">Report outdated information</button></div></div></section>
+
+        <section id="recommend" class="screen">
+          <div class="eyebrow">Community contribution</div><h1>Recommend a service</h1><p>Help other members find useful, trustworthy local information.</p>
+          <div class="card"><div class="note">Your recommendation will be reviewed before it appears in search.</div><div class="form-grid" style="margin-top:16px"><label>Business or service name<input value="CasaFix Electricians" /></label><label>Category<select><option>Home services</option><option>Healthcare</option><option>Food</option></select></label><label>Location<input value="Roma Norte, Mexico City" /></label><label>Rating<select><option>5 — Excellent</option><option>4 — Good</option><option>3 — Average</option></select></label><label class="full">Your review<textarea>Reliable and arrived on time. English communication was easy.</textarea></label><label class="full"><span><input type="checkbox" style="width:auto" checked /> I have permission to share any contact details included here.</span></label></div><div class="actions"><button class="primary">Submit for review</button><button class="secondary">Save draft</button></div></div>
+        </section>
+
+        <section id="moderate" class="screen">
+          <div class="eyebrow">Moderator workspace</div><h1>Review queue</h1><p>Only authorized moderators can see submission details and private review notes.</p>
+          <div class="card"><div class="row"><div><span class="badge pending">Pending review</span><h3>CasaFix Electricians — new review</h3><p>Submitted by Maya · Roma Norte · contact permission confirmed</p></div><span class="meta">12 min ago</span></div><div class="review"><div><div class="label">Submitted content</div><p>Reliable and arrived on time. English communication was easy.</p></div><div><div class="label">Review actions</div><div class="review-actions"><button class="primary">Approve</button><button class="secondary">Request changes</button><button class="danger">Reject</button></div></div></div></div>
+          <div class="card"><div class="row"><div><span class="badge pending">Pending verification</span><h3>Luz y Hogar — provider claim</h3><p>Provider submitted business registration evidence.</p></div><span class="meta">Yesterday</span></div><div class="review-actions"><button class="primary">Approve claim</button><button class="secondary">Request information</button><button class="danger">Reject</button></div></div>
+        </section>
+
+        <section id="profile" class="screen"><div class="eyebrow">Your account</div><h1>Profile and settings</h1><div class="card"><div class="detail-head"><div><h2>Maya Sharma</h2><p>Member since May 2026 · Mexico City</p></div><span class="badge">Active member</span></div><div class="row"><div><div class="label">Home country</div><strong>India</strong></div><button class="secondary">Edit</button></div><div class="row"><div><div class="label">Residence country</div><strong>Mexico</strong></div><button class="secondary">Edit</button></div><div class="row"><div><div class="label">Preferred language</div><strong>English</strong></div><button class="secondary">Editar</button></div><div class="row"><div><div class="label">Contact visibility</div><strong>Only authorized member views</strong></div><button class="secondary">Manage</button></div></div></section>
+
+        <section id="notifications" class="screen"><div class="eyebrow">Stay informed</div><h1>Notifications</h1><div class="card"><div class="row"><div><span class="badge pending">Needs your attention</span><h3>Your recommendation is under review</h3><p>CasaFix Electricians · A moderator will review your submission.</p></div><span class="meta">12 min</span></div><div class="row"><div><strong>Your review was approved</strong><p>Your experience is now visible to eligible members.</p></div><span class="meta">Yesterday</span></div><div class="row"><div><strong>Location data updated</strong><p>Your feed is now personalized for Mexico City.</p></div><span class="meta">2 days</span></div></div></section>
+
+        <section id="saved" class="screen"><div class="eyebrow">Your collection</div><h1>Saved</h1><div class="grid"><div class="result"><span class="badge">Business</span><h3>CasaFix Electricians</h3><p>Approved electrician · Roma Norte · Saved today</p><button class="secondary" data-screen="business">Open listing</button></div><div class="result"><span class="badge">Guide</span><h3>How to find a reliable home service</h3><p>Community guide · Reviewed May 2026</p><button class="secondary" data-screen="content">Read guide</button></div></div></section>
+        <section id="location" class="screen"><div class="eyebrow">Browsing context</div><h1>Change location</h1><div class="card"><label>Search a location<input value="Mexico City" /></label><div class="chips"><span class="chip">Mexico City</span><span class="chip">Roma Norte</span><span class="chip">Condesa</span><span class="chip">Coyoacán</span></div><button class="primary" data-screen="home">Use Mexico City</button></div></section>
+      </main>
+    </div>
+
+    <nav class="bottom" aria-label="Mobile navigation">
+      <button class="active" data-screen="home">⌂<br />Home</button><button data-screen="search">⌕<br />Search</button><button data-screen="saved">♡<br />Saved</button><button data-screen="recommend">＋<br />Create</button><button class="moderator-only" data-screen="moderate">✓<br />Review</button>
+    </nav>
+    <script>
+      const buttons = document.querySelectorAll('[data-screen]');
+      const screens = document.querySelectorAll('.screen');
+      const picker = document.getElementById('screenPicker');
+      const rolePicker = document.getElementById('rolePicker');
+      function applyRole() {
+        const isModerator = rolePicker.value === 'moderator';
+        document.querySelectorAll('.moderator-only').forEach((element) => {
+          element.hidden = !isModerator;
+        });
+        if (!isModerator && picker.value === 'moderate') {
+          picker.value = 'home';
+          show('home');
+        }
+      }
+      function show(name) {
+        if (name === 'moderate' && rolePicker.value !== 'moderator') name = 'home';
+        screens.forEach((screen) => screen.classList.toggle('active', screen.id === name));
+        buttons.forEach((button) => button.classList.toggle('active', button.dataset.screen === name));
+        if (picker.value !== name) picker.value = name;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      buttons.forEach((button) => button.addEventListener('click', (event) => { event.preventDefault(); show(button.dataset.screen); }));
+      picker.addEventListener('change', () => show(picker.value));
+      rolePicker.addEventListener('change', applyRole);
+      applyRole();
+    </script>
+  </body>
+</html>
