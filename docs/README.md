@@ -2,6 +2,8 @@
 
 This directory contains the approved product, UX, architecture, testing, and operations baselines for ExpatComm.
 
+For a new development session, start with the [project status and handoff](./project-status.md).
+
 ## Start here
 
 1. [Project overview](./project-overview.md)
@@ -13,6 +15,7 @@ This directory contains the approved product, UX, architecture, testing, and ope
 7. [Implementation backlog](./implementation-backlog.md)
 8. [Product decisions](./product-decisions.md)
 9. [Module structure](./module-structure.md)
+10. [Project status and handoff](./project-status.md)
 
 ## Architecture
 
