@@ -10,6 +10,7 @@ This directory contains the approved product, UX, architecture, testing, and ope
 4. [Personas and user journeys](./personas-and-user-journeys.md)
 5. [UX and screen specification](./ux-and-screen-specification.md)
 6. [MVP page mockups](./mockups/index.html)
+7. [Implementation backlog](./implementation-backlog.md)
 
 ## Architecture
 
@@ -33,7 +34,8 @@ Review documents in this order:
 3. Confirm system architecture and data model.
 4. Confirm authorization and API contracts.
 5. Confirm testing and operational readiness.
-6. Start implementation only after the foundation decisions are accepted.
+6. Review the [implementation backlog](./implementation-backlog.md) and resolve its blocking decisions.
+7. Start implementation only after the foundation decisions are accepted.
 
 ## Current baseline
 
