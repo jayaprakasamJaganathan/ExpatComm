@@ -16,4 +16,10 @@ corepack pnpm install
 corepack pnpm dev
 ```
 
-The application foundation uses Next.js App Router, React, and TypeScript. Database, authentication, and domain modules are added in the R1 implementation sequence.
+For local database work, copy `.env.example` to `.env.local`, set `DATABASE_URL`, and apply migrations:
+
+```bash
+corepack pnpm db:migrate
+```
+
+The application foundation uses Next.js App Router, React, and TypeScript. Authentication routes and the remaining domain modules are added in the R1 implementation sequence.
