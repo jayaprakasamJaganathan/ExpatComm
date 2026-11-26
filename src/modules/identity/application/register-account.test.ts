@@ -12,6 +12,10 @@ class TestAccountRepository implements AccountRepository {
     return this.records.get(normalizedEmail) ?? null;
   }
 
+  async findById(accountId: string): Promise<IdentityRecord | null> {
+    return [...this.records.values()].find((record) => record.account.id === accountId) ?? null;
+  }
+
   async create(account: Account, profile: MemberProfile): Promise<IdentityRecord> {
     if (this.records.has(account.normalizedEmail)) {
       throw new AccountAlreadyExistsError();
@@ -75,6 +79,7 @@ describe("registerAccount", () => {
     let createCalled = false;
     const accounts: AccountRepository = {
       findByNormalizedEmail: async () => null,
+      findById: async () => null,
       create: async () => {
         createCalled = true;
         throw new Error("should not be called");

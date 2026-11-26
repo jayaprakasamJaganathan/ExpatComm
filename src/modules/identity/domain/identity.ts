@@ -31,3 +31,13 @@ export interface IdentityRecord {
   profile: MemberProfile;
   roles: IdentityRole[];
 }
+
+export interface Session {
+  id: string;
+  accountId: string;
+  tokenHash: string;
+  expiresAt: Date;
+  revokedAt: Date | null;
+  createdAt: Date;
+  lastSeenAt: Date;
+}

@@ -13,3 +13,15 @@ export class AccountAlreadyExistsError extends IdentityApplicationError {
     super("An account with these credentials already exists.", "ACCOUNT_EXISTS");
   }
 }
+
+export class InvalidCredentialsError extends IdentityApplicationError {
+  constructor() {
+    super("The email or password is incorrect.", "INVALID_INPUT");
+  }
+}
+
+export class SessionUnavailableError extends IdentityApplicationError {
+  constructor() {
+    super("The session is invalid or has expired.", "ACCOUNT_UNAVAILABLE");
+  }
+}

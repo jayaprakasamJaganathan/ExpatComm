@@ -1,6 +1,6 @@
 import { randomBytes, scrypt as callbackScrypt, timingSafeEqual } from "node:crypto";
 
-import type { PasswordHasher } from "@/modules/identity";
+import type { PasswordHasher, PasswordVerifier } from "@/modules/identity";
 
 const KEY_LENGTH = 64;
 const SALT_LENGTH = 16;
@@ -24,7 +24,7 @@ function deriveKey(password: string, salt: Buffer, keyLength: number): Promise<B
   });
 }
 
-export class ScryptPasswordHasher implements PasswordHasher {
+export class ScryptPasswordHasher implements PasswordHasher, PasswordVerifier {
   async hash(password: string): Promise<string> {
     const salt = randomBytes(SALT_LENGTH);
     const derivedKey = await deriveKey(password, salt, KEY_LENGTH);

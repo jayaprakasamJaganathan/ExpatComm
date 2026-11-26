@@ -24,7 +24,7 @@ export interface RegisterAccountDependencies {
 }
 
 export async function registerAccount(
-  input: RegisterAccountInput,
+  input: unknown,
   dependencies: RegisterAccountDependencies,
 ): Promise<IdentityRecord> {
   const parsed = registrationSchema.safeParse(input);

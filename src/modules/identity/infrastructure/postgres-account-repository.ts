@@ -60,6 +60,34 @@ function mapIdentityRow(row: IdentityRow): IdentityRecord {
 export class PostgresAccountRepository implements AccountRepository {
   constructor(private readonly db: Sql) {}
 
+  async findById(accountId: string): Promise<IdentityRecord | null> {
+    const rows = await this.db<IdentityRow[]>`
+      SELECT
+        a.id AS account_id,
+        a.normalized_email,
+        a.password_hash,
+        a.status,
+        a.email_verified_at,
+        a.created_at AS account_created_at,
+        a.updated_at AS account_updated_at,
+        p.display_name,
+        p.preferred_language,
+        p.home_country,
+        p.residence_country,
+        p.created_at AS profile_created_at,
+        p.updated_at AS profile_updated_at,
+        COALESCE(array_agg(ra.role) FILTER (WHERE ra.role IS NOT NULL), ARRAY[]::text[]) AS roles
+      FROM accounts a
+      INNER JOIN member_profiles p ON p.account_id = a.id
+      LEFT JOIN role_assignments ra ON ra.account_id = a.id
+      WHERE a.id = ${accountId}
+      GROUP BY a.id, p.account_id
+      LIMIT 1
+    `;
+
+    return rows[0] ? mapIdentityRow(rows[0]) : null;
+  }
+
   async findByNormalizedEmail(normalizedEmail: string): Promise<IdentityRecord | null> {
     const rows = await this.db<IdentityRow[]>`
       SELECT

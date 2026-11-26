@@ -9,7 +9,7 @@
 
 ExpatComm is a production-grade, mobile-first community directory and local knowledge platform for expats. The pilot is Mexico City, starting with Roma Norte, Roma Sur, Condesa, Juárez, Coyoacán, and Polanco. English and Spanish are the first supported languages.
 
-The current implementation is in the foundation phase. The product baseline and architecture are documented, the Next.js application shell exists, and the identity persistence increment is complete. The next implementation increment is session management and authentication routes.
+The current implementation is in the foundation phase. The product baseline and architecture are documented, the Next.js application shell exists, and the identity persistence and authentication boundary increments are complete. The next implementation increment is database-backed integration testing and the authenticated profile shell.
 
 ## Completed
 
@@ -33,25 +33,26 @@ The current implementation is in the foundation phase. The product baseline and 
 - PostgreSQL account repository added behind the `AccountRepository` interface.
 - Registration use case added with email normalization, password validation, duplicate handling, and role assignment.
 - Scrypt password hashing added with malformed-hash rejection.
+- Session token generation, SHA-256 token hashing, expiry, resolution, and revocation added.
+- Registration, sign-in, sign-out, and `/me` API routes added with HTTP-only cookies and public identity responses.
 
 ## Current limitations
 
 - No local PostgreSQL database is configured yet; `DATABASE_URL` is still required.
 - The migration has not been executed against a real database.
-- Authentication routes and session use cases are not implemented yet.
-- PostgreSQL integration tests are planned but cannot run until a disposable database is available.
+- Authentication routes are implemented, but they require a configured PostgreSQL database.
+- PostgreSQL integration tests cannot run until a disposable database is available.
 - The foundation page is not the final product UI; the approved visual direction is represented by [Home V2](./mockups/index.html).
 - Provider evidence checklist, production vendors, retention periods, consent wording, and operational escalation procedures remain open before the controlled pilot.
 
 ## Next implementation sequence
 
-1. Add session token generation, hashing, expiry, revocation, and lookup.
-2. Add registration, sign-in, sign-out, recovery, and `/me` route contracts.
-3. Add server-side authentication context and protected-route helpers.
-4. Configure a disposable PostgreSQL test environment and run migrations in CI.
-5. Add PostgreSQL integration tests for registration, duplicate email, session lifecycle, account status, and authorization.
-6. Build the responsive authenticated shell and profile screens.
-7. Start the Geography module with Mexico City and the six approved pilot neighborhoods.
+1. Configure a disposable PostgreSQL test environment and run migrations in CI.
+2. Add PostgreSQL integration tests for registration, duplicate email, session lifecycle, account status, and authorization.
+3. Add account recovery and email verification contracts.
+4. Add server-side authentication context and protected-route helpers to the member route group.
+5. Build the responsive authenticated shell and profile screens.
+6. Start the Geography module with Mexico City and the six approved pilot neighborhoods.
 
 ## How to verify the repository
 
@@ -74,7 +75,7 @@ Do not use an in-memory repository for production routes. In-memory adapters are
 
 ## Testing status
 
-The current suite has 2 test files and 5 passing tests covering registration rules and scrypt password hashing. Every increment must add tests with the implementation. The required test layers are:
+The current suite has 4 test files and 11 passing tests covering registration rules, authentication behavior, session lifecycle, and scrypt password hashing. Every increment must add tests with the implementation. The required test layers are:
 
 - Unit tests for domain invariants and application use cases.
 - PostgreSQL integration tests for migrations, repositories, transactions, and authorization boundaries.
