@@ -8,7 +8,7 @@
 
 Testing must prove that ExpatComm is useful, accessible, multilingual, location-aware, and secure. The highest priority is preventing unauthorized content exposure while validating the complete MVP journey.
 
-The current unit and application test runner is **Vitest**. Tests run with `corepack pnpm test`. The suite currently covers identity registration rules and password hashing; each new module must add tests at the same layer before its production boundary is exposed. Database integration tests run separately against a disposable PostgreSQL instance and must not silently fall back to in-memory behavior.
+The current unit and application test runner is **Vitest**. Tests run with `corepack pnpm test`. The suite currently covers identity registration rules and password hashing; each new module must add tests at the same layer before its production boundary is exposed. Database integration tests run separately with `corepack pnpm test:integration` against a disposable PostgreSQL instance and must not silently fall back to in-memory behavior. The integration command requires `TEST_DATABASE_URL`, applies migrations first, and fails when the database is unavailable.
 
 ## 2. Test layers
 
@@ -116,6 +116,8 @@ Test data must not contain real personal contact information.
 - Pilot: monitoring enabled, real operational policies, and controlled test accounts.
 
 The local database schema is applied with `corepack pnpm db:migrate` after `DATABASE_URL` is configured. The migration runner records applied versions and executes each migration in a transaction.
+
+For local integration tests, start the database from [compose.yaml](../compose.yaml), set `TEST_DATABASE_URL`, and run `corepack pnpm test:integration`. Remove the disposable database with `docker compose down` after the run.
 
 ## 6. Quality gates
 

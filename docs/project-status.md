@@ -39,16 +39,16 @@ The current implementation is in the foundation phase. The product baseline and 
 ## Current limitations
 
 - No local PostgreSQL database is configured yet; `DATABASE_URL` is still required.
-- The migration has not been executed against a real database.
+- The migration has not been executed against a real database in this environment.
 - Authentication routes are implemented, but they require a configured PostgreSQL database.
-- PostgreSQL integration tests cannot run until a disposable database is available.
+- PostgreSQL integration tests are implemented, but cannot run until Docker/PostgreSQL is installed and available.
 - The foundation page is not the final product UI; the approved visual direction is represented by [Home V2](./mockups/index.html).
 - Provider evidence checklist, production vendors, retention periods, consent wording, and operational escalation procedures remain open before the controlled pilot.
 
 ## Next implementation sequence
 
-1. Configure a disposable PostgreSQL test environment and run migrations in CI.
-2. Add PostgreSQL integration tests for registration, duplicate email, session lifecycle, account status, and authorization.
+1. Install or provision a disposable PostgreSQL test environment and run migrations in CI.
+2. Run the PostgreSQL integration tests for identity persistence and session lifecycle.
 3. Add account recovery and email verification contracts.
 4. Add server-side authentication context and protected-route helpers to the member route group.
 5. Build the responsive authenticated shell and profile screens.
@@ -71,11 +71,17 @@ cp .env.example .env.local
 corepack pnpm db:migrate
 ```
 
+For local integration testing, use [compose.yaml](../compose.yaml) and set
+`TEST_DATABASE_URL`. The repository provides `corepack pnpm test:integration`,
+which applies migrations before running the integration suite. This command was
+not executed in the current environment because Docker and `psql` are not
+installed.
+
 Do not use an in-memory repository for production routes. In-memory adapters are permitted only in isolated unit tests.
 
 ## Testing status
 
-The current suite has 4 test files and 11 passing tests covering registration rules, authentication behavior, session lifecycle, and scrypt password hashing. Every increment must add tests with the implementation. The required test layers are:
+The fast suite has 4 test files and 11 passing tests covering registration rules, authentication behavior, session lifecycle, and scrypt password hashing. The repository now also contains a separate PostgreSQL integration suite that requires an external database. Every increment must add tests with the implementation. The required test layers are:
 
 - Unit tests for domain invariants and application use cases.
 - PostgreSQL integration tests for migrations, repositories, transactions, and authorization boundaries.
@@ -101,6 +107,7 @@ The current suite has 4 test files and 11 passing tests covering registration ru
 
 | Commit | Change |
 | --- | --- |
+| `32fc18b` | Add session lifecycle and authentication routes |
 | `826a89e` | Add PostgreSQL identity persistence and migrations |
 | `209ddb9` | Add tested identity registration core |
 | `898d6b5` | Define modular application boundaries |

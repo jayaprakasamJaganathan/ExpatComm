@@ -22,4 +22,17 @@ For local database work, copy `.env.example` to `.env.local`, set `DATABASE_URL`
 corepack pnpm db:migrate
 ```
 
+For PostgreSQL integration tests, start the disposable local database and run the
+separate integration suite:
+
+```bash
+docker compose up -d postgres
+TEST_DATABASE_URL=postgres://expatcomm:change-me@localhost:5432/expatcomm corepack pnpm test:integration
+```
+
+The integration command requires `TEST_DATABASE_URL`; it fails clearly when no
+database is configured rather than silently skipping database coverage. The
+Compose database is disposable; remove it with `docker compose down` when the
+test run is complete.
+
 The application foundation uses Next.js App Router, React, and TypeScript. Authentication routes and the remaining domain modules are added in the R1 implementation sequence.

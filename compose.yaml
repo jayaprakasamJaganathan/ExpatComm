@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: expatcomm-postgres
+    environment:
+      POSTGRES_DB: expatcomm
+      POSTGRES_USER: expatcomm
+      POSTGRES_PASSWORD: change-me
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U expatcomm -d expatcomm"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
