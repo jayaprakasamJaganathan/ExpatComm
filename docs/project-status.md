@@ -9,7 +9,7 @@
 
 ExpatComm is a production-grade, mobile-first community directory and local knowledge platform for expats. The pilot is Mexico City, starting with Roma Norte, Roma Sur, Condesa, Juárez, Coyoacán, and Polanco. English and Spanish are the first supported languages.
 
-The current implementation is in the foundation phase. The product baseline and architecture are documented, the Next.js application shell exists, and the identity persistence and authentication boundary increments are complete. The next implementation increment is database-backed integration testing and the authenticated profile shell.
+The current implementation is in the foundation phase. The product baseline and architecture are documented, the Next.js application shell exists, identity persistence and authentication are implemented, and the PostgreSQL integration harness has been executed successfully. The next implementation increment is the authenticated profile shell.
 
 ## Completed
 
@@ -35,24 +35,23 @@ The current implementation is in the foundation phase. The product baseline and 
 - Scrypt password hashing added with malformed-hash rejection.
 - Session token generation, SHA-256 token hashing, expiry, resolution, and revocation added.
 - Registration, sign-in, sign-out, and `/me` API routes added with HTTP-only cookies and public identity responses.
+- Disposable PostgreSQL Compose environment added and migration executed successfully.
+- PostgreSQL integration tests added and executed successfully for identity persistence and session lifecycle.
 
 ## Current limitations
 
-- No local PostgreSQL database is configured yet; `DATABASE_URL` is still required.
-- The migration has not been executed against a real database in this environment.
+- The application still requires `DATABASE_URL` for local route execution.
+- The disposable PostgreSQL test container is available through [compose.yaml](../compose.yaml); stop it with `docker compose down` when finished.
 - Authentication routes are implemented, but they require a configured PostgreSQL database.
-- PostgreSQL integration tests are implemented, but cannot run until Docker/PostgreSQL is installed and available.
 - The foundation page is not the final product UI; the approved visual direction is represented by [Home V2](./mockups/index.html).
 - Provider evidence checklist, production vendors, retention periods, consent wording, and operational escalation procedures remain open before the controlled pilot.
 
 ## Next implementation sequence
 
-1. Install or provision a disposable PostgreSQL test environment and run migrations in CI.
-2. Run the PostgreSQL integration tests for identity persistence and session lifecycle.
-3. Add account recovery and email verification contracts.
-4. Add server-side authentication context and protected-route helpers to the member route group.
-5. Build the responsive authenticated shell and profile screens.
-6. Start the Geography module with Mexico City and the six approved pilot neighborhoods.
+1. Add account recovery and email verification contracts.
+2. Add server-side authentication context and protected-route helpers to the member route group.
+3. Build the responsive authenticated shell and profile screens.
+4. Start the Geography module with Mexico City and the six approved pilot neighborhoods.
 
 ## How to verify the repository
 
@@ -73,15 +72,13 @@ corepack pnpm db:migrate
 
 For local integration testing, use [compose.yaml](../compose.yaml) and set
 `TEST_DATABASE_URL`. The repository provides `corepack pnpm test:integration`,
-which applies migrations before running the integration suite. This command was
-not executed in the current environment because Docker and `psql` are not
-installed.
+which applies migrations before running the integration suite.
 
 Do not use an in-memory repository for production routes. In-memory adapters are permitted only in isolated unit tests.
 
 ## Testing status
 
-The fast suite has 4 test files and 11 passing tests covering registration rules, authentication behavior, session lifecycle, and scrypt password hashing. The repository now also contains a separate PostgreSQL integration suite that requires an external database. Every increment must add tests with the implementation. The required test layers are:
+The fast suite has 4 test files and 11 passing tests covering registration rules, authentication behavior, session lifecycle, and scrypt password hashing. The PostgreSQL integration suite has 1 test file and 3 passing tests covering identity persistence, duplicate handling, and session lifecycle. Every increment must add tests with the implementation. The required test layers are:
 
 - Unit tests for domain invariants and application use cases.
 - PostgreSQL integration tests for migrations, repositories, transactions, and authorization boundaries.
