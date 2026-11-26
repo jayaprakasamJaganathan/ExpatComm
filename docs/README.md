@@ -11,6 +11,7 @@ This directory contains the approved product, UX, architecture, testing, and ope
 5. [UX and screen specification](./ux-and-screen-specification.md)
 6. [MVP page mockups](./mockups/index.html)
 7. [Implementation backlog](./implementation-backlog.md)
+8. [Product decisions](./product-decisions.md)
 
 ## Architecture
 

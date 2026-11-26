@@ -207,15 +207,9 @@ Every release must verify:
 
 ## 11. Decisions required before Phase 1
 
-The following questions should be answered before technical setup begins:
+The baseline decisions are recorded in the [product decision log](./product-decisions.md). The initial neighborhoods, authentication approach, contact visibility default, moderation target, pilot metrics, and pre-pilot legal review gate are accepted for Phase 1.
 
-1. Which Mexico City communities or neighborhoods will be included first?
-2. Is email authentication sufficient for the MVP, or is another provider required?
-3. Which business verification evidence is acceptable?
-4. Which users may see business phone numbers and WhatsApp links?
-5. What response time is expected for moderation reports?
-6. What metrics define a successful pilot?
-7. What legal and privacy review is required before pilot access?
+The exact verification evidence checklist, operational training procedure, production vendors, retention periods, consent language, and launch targets remain open. They do not block local foundation work when development uses synthetic data and provider-neutral interfaces.
 
 ## 12. Roadmap review notes
 

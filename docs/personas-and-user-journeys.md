@@ -357,9 +357,10 @@ The user wants to share a useful local provider or piece of location-specific ad
 
 ## 14. Open questions
 
-1. Which Mexico City neighborhoods or communities should be used in the first journey designs?
-2. Which contact methods may be displayed to a registered member?
-3. What is the expected moderation response time during the pilot?
+The initial neighborhoods, authenticated-member contact visibility, and 48-business-hour moderation target are recorded in the [product decision log](./product-decisions.md). Remaining journey-level questions are operational details for the foundation and pilot phases:
+
+1. What exact provider evidence should moderators request for each business category?
+2. What escalation path should apply when the 48-business-hour moderation target is at risk?
 
 ## 15. Review notes
 

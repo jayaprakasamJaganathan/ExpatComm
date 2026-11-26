@@ -382,9 +382,10 @@ Before a screen is considered ready for implementation, confirm:
 
 ## 12. Open UX questions
 
-1. Which Mexico City neighborhoods should appear in the sample mockups?
-2. Which contact methods may be displayed to a registered member?
-3. What visual identity, logo, and color direction should support the ExpatComm name?
+1. What visual identity, logo, and color direction should support the ExpatComm name?
+2. Which accessibility-tested icon and illustration style should support the need-based categories?
+
+The initial neighborhoods and authenticated-member contact visibility are recorded in the [product decision log](./product-decisions.md).
 
 ## 13. Review notes
 

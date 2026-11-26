@@ -398,20 +398,30 @@ The pilot should:
 
 ## 13. Decisions still required
 
-The following items remain open and must be decided before implementation is treated as production-ready:
+The following baseline decisions are now recorded in the [product decision log](docs/product-decisions.md):
 
-- Final domain name and brand assets; ExpatComm is the selected product name.
-- Additional pilot cities after Mexico City.
-- Authentication providers and email delivery provider.
-- Initial hosting, database, object storage, and observability providers.
-- Exact legal basis, retention periods, consent language, and privacy policy.
+- ExpatComm is the selected product name.
+- Mexico City is the first pilot city, with Roma Norte, Roma Sur, Condesa, Juárez, Coyoacán, and Polanco as the initial neighborhoods.
+- Email and password authentication is sufficient for the pilot.
 - English and Spanish are the supported interface languages for the first release.
-- Business verification evidence and review policy.
 - Reviews and recommendations are both included in the first public release.
-- Provider self-service is included in the pilot; providers can create, claim, and maintain eligible listings through the review workflow.
-- AI provider, model policy, data handling policy, and monthly budget are deferred because AI is excluded from the MVP.
-- Direct messaging remains excluded from the MVP.
+- Provider self-service is included in the pilot through a reviewed workflow.
+- Listing approval and provider verification are separate states.
+- Contact methods are provider-controlled and visible only to authenticated members when enabled.
+- The moderation target is 48 business hours during the controlled pilot.
+- Initial pilot metrics are activation, successful search, listing contact intent, contribution rate, report rate, and 30-day retention.
+- Legal, privacy, and community-policy review is required before pilot invitations.
+
+The following remain open and must be resolved before the controlled pilot or production launch:
+
+- Exact provider verification evidence checklist and moderator training procedure.
+- Authentication email delivery provider.
+- Production hosting, database, object storage, and observability providers.
+- Exact legal basis, retention periods, consent language, and privacy policy wording.
 - Concrete performance, availability, backup, and recovery targets.
+- Additional pilot cities after Mexico City.
+- AI provider, model policy, data handling policy, and monthly budget; AI is excluded from the MVP.
+- Direct messaging remains excluded from the MVP.
 - Final monetization approach; payment processing is excluded from the MVP.
 
 ## 14. Traceability and review notes

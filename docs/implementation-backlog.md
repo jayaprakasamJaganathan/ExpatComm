@@ -172,16 +172,16 @@ An item is complete only when:
 6. The related documentation is updated.
 7. The change is committed with a focused message and the branch is clean.
 
-## 6. Decisions that block implementation
+## 6. Decision status
 
-The roadmap still identifies these product decisions as required before the foundation is considered complete:
+The product baseline decisions are recorded in the [product decision log](./product-decisions.md):
 
-1. Which Mexico City neighborhoods are included in the first seed dataset?
-2. Is email and password authentication sufficient for the pilot?
-3. What evidence qualifies a provider as verified?
-4. Which contact methods can members see, and under what conditions?
-5. What response target applies to moderation reports?
-6. Which activation, search-success, contribution, and retention metrics define a successful pilot?
-7. Which legal, privacy, and community-policy review is required before inviting pilot users?
+- The initial Mexico City neighborhoods are selected.
+- Email and password authentication is selected for the pilot.
+- Listing approval and provider verification are separate states.
+- Contact methods are provider-controlled and member-authenticated.
+- The pilot moderation target is 48 business hours.
+- Initial pilot success metrics are defined.
+- Legal, privacy, and community-policy review is a pre-pilot gate.
 
-These decisions should be recorded in the architecture and product decision logs before the corresponding epics are marked ready.
+The exact provider evidence checklist, production vendors, retention periods, consent wording, and final operational procedures remain open. They should be resolved before the controlled pilot, while the technical foundation can proceed with synthetic data and provider-neutral adapters.
