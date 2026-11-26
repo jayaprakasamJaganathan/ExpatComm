@@ -1,12 +1,14 @@
 # ExpatComm Testing Strategy
 
-**Status:** Draft testing baseline  
+**Status:** Active testing baseline
 **Pilot:** Mexico City  
 **Related documents:** [Product requirements](../requirements.md), [System architecture](./system-architecture.md), [Security and authorization](./security-and-authorization.md), [API specification](./api-specification.md)
 
 ## 1. Testing objective
 
 Testing must prove that ExpatComm is useful, accessible, multilingual, location-aware, and secure. The highest priority is preventing unauthorized content exposure while validating the complete MVP journey.
+
+The current unit and application test runner is **Vitest**. Tests run with `corepack pnpm test`. The suite currently covers identity registration rules and password hashing; each new module must add tests at the same layer before its production boundary is exposed.
 
 ## 2. Test layers
 
@@ -146,7 +148,7 @@ Coverage percentage alone is not a release criterion. Authorization, state trans
 
 ## 8. Testing decisions still open
 
-- Test runner and browser automation framework.
+- Browser automation framework.
 - Accessibility automation tooling.
 - CI provider.
 - Staging data refresh policy.

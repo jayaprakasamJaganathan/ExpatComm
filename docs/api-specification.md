@@ -210,7 +210,7 @@ Messages must not reveal whether a private or unauthorized resource exists when 
 - Session mechanism and CSRF strategy.
 - Whether mutations use REST route handlers, server actions, or both.
 - Exact pagination strategy for each resource.
-- API validation and schema library conventions.
+- API validation and schema conventions beyond the current Zod boundary-validation standard.
 - Rate-limit thresholds.
 - Review uniqueness policy.
 - Public versus registered route policy for landing and shared links.
